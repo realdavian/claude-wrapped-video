@@ -32,9 +32,9 @@ export function script(t,story=pick(t)){
   if(resting(t))return quiet();
   const y=t.year,nx=t.prompts,tok=t.tokens.total,wp=tok/750000,ph=t.hours.indexOf(Math.max(...t.hours)),lh=t.late.getHours(),L=t.limit;
   const top=Object.entries(t.short).sort((a,b)=>b[1]-a[1])[0];let word=top?.[0]||'please',wc=top?.[1]||0,wl=`was the whole prompt. ${s(wc,'time')}.`;if(wc<3&&t.please>=3){word='please';wc=t.please;wl=`${s(wc,'time')}. I noticed.`}else if(wc<3&&t.wait>=3){word='wait';wc=t.wait;wl=`is how you started ${num(wc)} prompts.`}else if(wc<3){word='hello';wc=12;wl='Every one of them started somewhere.'}
-  const mods=Object.entries(t.models).filter(([m,n])=>n>0&&m!=='unknown').sort((a,b)=>b[1]-a[1]).slice(0,4).map(([m,n])=>[modelName(m),big(n)]),tl=Object.entries(t.tools).sort((a,b)=>b[1]-a[1]).map(([n,c])=>[n.slice(0,14),s(c,'call')]);
-  const cast=[...mods];for(const x of tl)if(cast.length<4)cast.push(x);if(!mods.length)cast.unshift(['Claude','']);
-  for(const x of[['You',s(nx,'prompt')],['Your keyboard',s(t.words,'word')],['Your calendar',s(t.active.length,'active day')]])if(cast.length<4)cast.push(x);   // one model and few tools: the person joins the cast, so the scene is never empty
+  const mods=Object.entries(t.models).filter(([m,n])=>n>0&&m!=='unknown').sort((a,b)=>b[1]-a[1]).slice(0,4).map(([m,n])=>[modelName(m),big(n)]);
+  const cast=[...mods];if(!mods.length)cast.unshift(['Claude','']);
+  for(const x of[['You',s(nx,'prompt')],['Your keyboard',s(t.words,'word')],['Your calendar',s(t.active.length,'active day')]])if(cast.length<4)cast.push(x);   // fewer than four models: the person joins the cast, so the scene is never empty. Not their tools: next to the models, Bash and Read look like models too
   const lead=mods[0]||['Claude',big(tok)];
   const gapDays=t.gap?t.gap.ms/864e5:0,gapS=gapDays>=1.5?`${Math.round(gapDays)} days`:gapDays*24>=1.5?`${Math.round(gapDays*24)} hours`:'a moment',pk=t.peakDay||t.last,pkTok=t.daily[pk]||0,a=aura(t);
   const promo=new Date('2026-12-21T19:00:00Z'),hrs=L?Math.max(1,Math.round((L.at-L.start)/36e5)):0;

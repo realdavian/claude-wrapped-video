@@ -2,5 +2,5 @@
   "name": "claude-wrapped-video",
   "owner": { "name": "realdavian" },
   "metadata": { "description": "Claude Wrapped, the film: your year with Claude as a short 3D ride." },
-  "plugins": [{ "name": "wrapped-video", "source": "./", "description": "Your 2026 with Claude as a short 3D film, cut to music." }]
+  "plugins": [{ "name": "wrapped-video", "source": "./", "description": "Your 2026 with Claude as a short 3D film, cut to music, with story cards to post." }]
 }

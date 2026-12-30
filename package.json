@@ -1,7 +1,7 @@
 {
   "name": "claude-wrapped-video",
-  "version": "0.2.0",
-  "description": "Your 2026 with Claude as a short film: one 3D ride through your own numbers, cut to music. Runs on your computer.",
+  "version": "0.3.0",
+  "description": "Your 2026 with Claude as a short film: one 3D ride through your own numbers, cut to music, with story cards to post. Runs on your computer.",
   "type": "module",
   "bin": { "claude-wrapped-video": "scripts/film.mjs" },
   "files": ["scripts", "dist", "template", "assets/*.m4a", "assets/bonk.wav", "LICENSE", "LICENSE-claude-wrapped", "NOTICE.md", "licenses"],

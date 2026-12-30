@@ -484,9 +484,8 @@ function script(t, story = pick(t)) {
     wc = 12;
     wl = "Every one of them started somewhere.";
   }
-  const mods = Object.entries(t.models).filter(([m, n2]) => n2 > 0 && m !== "unknown").sort((a2, b) => b[1] - a2[1]).slice(0, 4).map(([m, n2]) => [modelName(m), big(n2)]), tl = Object.entries(t.tools).sort((a2, b) => b[1] - a2[1]).map(([n2, c]) => [n2.slice(0, 14), s(c, "call")]);
+  const mods = Object.entries(t.models).filter(([m, n2]) => n2 > 0 && m !== "unknown").sort((a2, b) => b[1] - a2[1]).slice(0, 4).map(([m, n2]) => [modelName(m), big(n2)]);
   const cast = [...mods];
-  for (const x of tl) if (cast.length < 4) cast.push(x);
   if (!mods.length) cast.unshift(["Claude", ""]);
   for (const x of [["You", s(nx, "prompt")], ["Your keyboard", s(t.words, "word")], ["Your calendar", s(t.active.length, "active day")]]) if (cast.length < 4) cast.push(x);
   const lead = mods[0] || ["Claude", big(tok)];

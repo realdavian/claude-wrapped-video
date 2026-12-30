@@ -2,6 +2,8 @@
 
 **Wrap up your one year of Claude into a short 3D film! Your activity decides the ending.** Everyone's is slightly different, from 30 seconds to just over 2 minutes long.
 
+You also get a set of story cards for Instagram: short, silent loops you can post one after another.
+
 ![Moments from the film, with made-up numbers](assets/preview.jpg)
 
 > **Art and aesthetic by [potakaaa](https://github.com/potakaaa) (Rald Helbiro)**, from [claude-wrapped](https://github.com/potakaaa/claude-wrapped) ([see it live](https://claudewrapped.rald.site)). The auras come from there too. Go and star the original.
@@ -18,8 +20,9 @@ Or run it yourself:
 
 ```bash
 npx -y github:realdavian/claude-wrapped-video            # watch it in your browser
-npx -y github:realdavian/claude-wrapped-video --video    # save it, 1080x1920
-npx -y github:realdavian/claude-wrapped-video --small    # save a smaller one to send, 720x1280
+npx -y github:realdavian/claude-wrapped-video --video    # save it, 1080x1920, with the story cards
+npx -y github:realdavian/claude-wrapped-video --small    # the same, with a smaller film to send, 720x1280
+npx -y github:realdavian/claude-wrapped-video --cards    # only the story cards
 ```
 
 Or install the Claude Code plugin, then say "make my wrapped film":
@@ -29,7 +32,9 @@ Or install the Claude Code plugin, then say "make my wrapped film":
 /plugin install wrapped-video@claude-wrapped-video
 ```
 
-You need [Node.js](https://nodejs.org) 18 or newer. Saving a video also needs Chrome, Edge, Brave or Chromium, and [ffmpeg](https://ffmpeg.org).
+You need [Node.js](https://nodejs.org) 18 or newer. Saving also needs Chrome, Edge, Brave or Chromium, and [ffmpeg](https://ffmpeg.org).
+
+Saved files go in `claude-wrapped-2026` in your home folder: the film in `video`, the cards in `stories`.
 
 ## How long it takes
 
@@ -41,7 +46,7 @@ Watching in the browser starts right away. Saving a 1:16 film at full size took:
 | Linux desktop, small built-in AMD graphics | about 2 minutes |
 | Windows laptop from 2020, GTX 1660 Ti | about 5 minutes |
 
-Full-size films are about 100 to 450 MB, and small ones up to about 30 MB.
+The story cards add about half as much again. Full-size films are about 100 to 450 MB, and small ones up to about 30 MB. Each card is about 10 MB.
 
 **No graphics chip?** We don't test full films on CPU-only machines, such as most cloud servers. It may take hours, so use a normal laptop or desktop if you can.
 
