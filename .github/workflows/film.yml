@@ -1,5 +1,5 @@
 # Draws every kind of film and saves one with sound, on each kind of computer people have. Slow, because these computers have no graphics card,
-# so it runs when asked (Actions, film, Run workflow) and for every version tag. The pictures it drew are attached to the run.
+# so it runs when asked (Actions, film, Run workflow) and for every version tag.
 name: film
 on:
   workflow_dispatch:
@@ -24,7 +24,4 @@ jobs:
       - if: runner.os == 'Windows'
         run: choco install ffmpeg -y --no-progress
       - run: node --test
-        env: { SAVE_TEST: light, STILLS: "${{ github.workspace }}/stills" }
-      - if: always()
-        uses: actions/upload-artifact@v4
-        with: { name: "stills-${{ matrix.os }}", path: stills, if-no-files-found: ignore }
+        env: { SAVE_TEST: light }
