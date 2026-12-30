@@ -6,8 +6,6 @@ You also get a set of story cards for Instagram: short, silent loops you can pos
 
 ![Moments from the film and the story cards, with made-up numbers](assets/preview.webp)
 
-> **Art and aesthetic by [potakaaa](https://github.com/potakaaa) (Rald Helbiro)**, from [claude-wrapped](https://github.com/potakaaa/claude-wrapped) ([see it live](https://claudewrapped.rald.site)). The auras come from there too. Go and star the original.
-
 ## Make yours
 
 Paste this into Claude Code, or any coding agent:
@@ -58,6 +56,6 @@ It can't see Claude on the web, on your phone or on other computers. Claude Code
 
 ## Credits
 
-Art direction, shaders and auras: [potakaaa](https://github.com/potakaaa), MIT License. Built with three.js and opentype.js. Voice made with Kokoro TTS. Fonts: Unbounded, Inter, Source Serif 4 and IBM Plex Mono. See [NOTICE.md](NOTICE.md).
+Art direction, shaders and auras: [potakaaa](https://github.com/potakaaa) (Rald Helbiro), from [claude-wrapped](https://github.com/potakaaa/claude-wrapped) ([see it live](https://claudewrapped.rald.site)), MIT License. Built with three.js and opentype.js. Voice made with Kokoro TTS. Fonts: Unbounded, Inter, Source Serif 4 and IBM Plex Mono. See [NOTICE.md](NOTICE.md).
 
 MIT. A fan project, not affiliated with Anthropic.
