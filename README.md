@@ -4,7 +4,7 @@
 
 You also get a set of story cards for Instagram: short, silent loops you can post one after another.
 
-![Moments from the film, with made-up numbers](assets/preview.jpg)
+![Moments from the film and the story cards, with made-up numbers](assets/preview.webp)
 
 > **Art and aesthetic by [potakaaa](https://github.com/potakaaa) (Rald Helbiro)**, from [claude-wrapped](https://github.com/potakaaa/claude-wrapped) ([see it live](https://claudewrapped.rald.site)). The auras come from there too. Go and star the original.
 
