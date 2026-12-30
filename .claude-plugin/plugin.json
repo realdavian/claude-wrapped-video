@@ -1,0 +1,7 @@
+{
+  "name": "wrapped-video",
+  "version": "0.2.0",
+  "author": { "name": "realdavian" },
+  "description": "Your 2026 with Claude as a short 3D film, cut to music. Runs on your computer.",
+  "license": "MIT"
+}

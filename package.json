@@ -1,0 +1,14 @@
+{
+  "name": "claude-wrapped-video",
+  "version": "0.2.0",
+  "description": "Your 2026 with Claude as a short film: one 3D ride through your own numbers, cut to music. Runs on your computer.",
+  "type": "module",
+  "bin": { "claude-wrapped-video": "scripts/film.mjs" },
+  "files": ["scripts", "dist", "template", "assets/*.m4a", "assets/bonk.wav", "LICENSE", "LICENSE-claude-wrapped", "NOTICE.md", "licenses"],
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "repository": "github:realdavian/claude-wrapped-video",
+  "scripts": { "bundle": "node scripts/build.mjs", "test": "node --test" },
+  "devDependencies": { "esbuild": "^0.28.2", "opentype.js": "^2.0.2", "three": "^0.188.0" },
+  "keywords": ["claude", "claude-code", "wrapped", "year-in-review", "video", "threejs"]
+}
