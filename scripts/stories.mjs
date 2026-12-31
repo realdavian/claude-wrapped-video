@@ -1,4 +1,4 @@
-// The story cards: up to eight silent five-second loops of the same year, 1080x1920, made to be posted one after another.
+// The story cards: up to eight five-second loops of the same year, 1080x1920, made to be posted one after another, with one piece of music running through the set.
 import fs from 'node:fs';import path from 'node:path';import {spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';import {record} from './record.mjs';
 export const EACH=5;const NAME={cover:'cover',prompts:'prompts',word:'favourite-word',tokens:'tokens',clock:'clock',cast:'co-stars',aura:'aura',end:'summary',quiet:'happy-holidays'},OURS=new RegExp(`^\\d-(${Object.values(NAME).join('|')})\\.mp4$`);
 // Day One has no favourite word yet, and a quiet year has nothing to count
@@ -6,10 +6,16 @@ export const cards=f=>f.story==='quiet'?['quiet']:['cover','prompts',...(f.story
 export const files=f=>cards(f).map((c,i)=>`${i+1}-${NAME[c]}.mp4`);
 export const page=(f,list=cards(f))=>`<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}canvas{height:100vh}</style><script type="application/json" id="script">${JSON.stringify({cards:list,script:f}).replace(/</g,'\\u003c')}</script><script>${fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)),'../dist/cards.js'),'utf8').replace(/<\/script/gi,'<\\/script')}</script>`;
 const ff=a=>new Promise((ok,no)=>{const p=spawn('ffmpeg',['-v','error','-y',...a],{stdio:['ignore','inherit','inherit']});p.on('error',no);p.on('close',c=>c?no(Error('ffmpeg stopped with code '+c)):ok())});
+// The music is one unbroken stretch of the film's own, so there is nothing to hear a join in. Played 4% slower, a bar is two seconds and a card is ten beats: every card starts on a beat, however many there are, and if one is left out.
+// It is counted back from the last chord, which always falls on the summary, and the tune comes back as the aura appears. A quiet year has its own, softer music. Each card is cut a hair before the beat, so the drum covers it.
+const BAR=1.92,SLOW=.96,EARLY=.012,LAST=39;
+export const music=(n,quiet=false)=>{const len=EACH*n,from=(quiet?7:LAST-len/2)*BAR-EARLY*SLOW,out=quiet?1:.6;return['-i',path.join(path.dirname(fileURLToPath(import.meta.url)),`../assets/score-${quiet?'quiet':'ride'}.m4a`),'-af',`atrim=${from.toFixed(5)}:${(from+len*SLOW+.1).toFixed(5)},asetpts=PTS-STARTPTS,asetrate=${48000*SLOW},aresample=48000,volume=${quiet?1:.8},afade=t=out:st=${len-out}:d=${out},apad=whole_dur=${len},atrim=0:${len}`,'-c:a','pcm_s16le']};
 // They are drawn in one go, by one browser, and then cut apart without being saved a second time. Nothing in the folder is touched until all of them are there.
 export async function stories(f,dir,o={}){const names=files(f);fs.mkdirSync(dir,{recursive:true});const tmp=fs.mkdtempSync(path.join(dir,'.making-')),tidy=()=>fs.rmSync(tmp,{recursive:true,force:true,maxRetries:5}),all=path.join(tmp,'all.mp4');process.on('exit',tidy);
   try{await record({html:page(f),dur:EACH*names.length,every:EACH,chip:16,rate:18,crf:20,...o,out:all});
     if(names.length>1)await ff(['-i',all,'-map','0:v','-c','copy','-f','segment','-segment_frames',names.slice(1).map((_,i)=>(i+1)*EACH*30).join(','),'-reset_timestamps','1','-segment_format_options','movflags=+faststart',path.join(tmp,'%d.mp4')]);else fs.renameSync(all,path.join(tmp,'0.mp4'));
     const got=fs.readdirSync(tmp).filter(x=>/^\d+\.mp4$/.test(x));if(got.length!==names.length)throw Error(`${got.length} of ${names.length} cards came out.`);
+    const song=path.join(tmp,'song.wav');await ff([...music(names.length,f.story==='quiet'),song]);
+    for(let i=0;i<names.length;i++)await ff(['-i',path.join(tmp,i+'.mp4'),'-ss',String(i*EACH),'-t',String(EACH),'-i',song,'-map','0:v','-map','1:a','-c:v','copy','-af',`afade=t=in:d=0.004,afade=t=out:st=${EACH-.004}:d=0.004`,'-c:a','aac','-b:a','192k','-movflags','+faststart',path.join(tmp,`done-${i}.mp4`)]);   // 4 ms at each end, so that no card clicks
     for(const x of fs.readdirSync(dir))if(OURS.test(x)&&!names.includes(x))fs.rmSync(path.join(dir,x));   // last time's set, when it was numbered differently
-    names.forEach((x,i)=>fs.renameSync(path.join(tmp,i+'.mp4'),path.join(dir,x)));return names.map(x=>path.join(dir,x))}finally{process.off('exit',tidy);tidy()}}
+    names.forEach((x,i)=>fs.renameSync(path.join(tmp,`done-${i}.mp4`),path.join(dir,x)));return names.map(x=>path.join(dir,x))}finally{process.off('exit',tidy);tidy()}}

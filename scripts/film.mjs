@@ -7,7 +7,7 @@ const HELP=`Claude Wrapped, the film: your 2026 with Claude as a short 3D film w
 
   claude-wrapped-video                    make the film and play it in your browser
   claude-wrapped-video --video            save it as an MP4 (1080x1920, 30 fps), with a set of story cards
-                                          for Instagram: silent 5-second loops. Needs Chrome and ffmpeg
+                                          for Instagram: 5-second loops with music. Needs Chrome and ffmpeg
   claude-wrapped-video --small            the same, with a lighter MP4 for messaging (720x1280, 30 fps)
   claude-wrapped-video --cards            only the story cards
   claude-wrapped-video --write-script f   write every on-screen word to f, to edit

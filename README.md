@@ -2,7 +2,7 @@
 
 **Wrap up your one year of Claude into a short 3D film! Your activity decides the ending.** Everyone's is slightly different, from 30 seconds to just over 2 minutes long.
 
-You also get a set of story cards for Instagram: short, silent loops you can post one after another.
+You also get a set of story cards for Instagram: short loops you can post one after another, with one song running through them. Prefer them silent? Mute them when you post.
 
 ![Moments from the film and the story cards, with made-up numbers](assets/preview.webp)
 

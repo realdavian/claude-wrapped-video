@@ -21,7 +21,7 @@ One command reads the local history, picks the story, and makes the film and the
 2. Tell the user how long the film will take, once it says. The cards come after it and take about half as long.
 3. When it's done, it prints two paths: the film, then the folder of cards. They are in `claude-wrapped-2026` in the home folder, under `video` and `stories`. With `--cards`, it prints only the folder. Give them what was made, briefly:
    - **The film:** tell them to turn the sound on.
-   - **The story cards:** silent 5-second loops for Instagram Stories. Send the folder to their phone and post them in number order, or pick a favourite. Each card is its own story. Most people get eight, and some get fewer.
+   - **The story cards:** 5-second loops for Instagram Stories. One song runs through the set, so send the folder to their phone and post them in number order, or pick a favourite. To post them silent, or with another song, mute them in Instagram. Each card is its own story. Most people get eight, and some get fewer.
 
 ## If something goes wrong
 
